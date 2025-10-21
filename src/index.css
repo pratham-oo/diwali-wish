@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpFadeIn {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-slideUpFadeIn {
+  animation: slideUpFadeIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+/* (Add this at the end of your existing index.css file) */
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* This is a helper class to apply the animation to each letter */
+.animate-text-reveal span {
+  display: inline-block; /* Allows us to transform each letter */
+  opacity: 0;
+  animation: text-reveal 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  /* The animation-delay is set inline in the component */
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.animate-fadeOut {
+  animation: fadeOut 1s ease-out 4s forwards; /* fade after 4s */
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUpFadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn { animation: fadeIn 1s ease-out; }
+.animate-slideUpFadeIn { animation: slideUpFadeIn 1s ease-out; }
+.animate-fadeOut { animation: fadeOut 1s ease-out 4.5s forwards; } /* fade after 4.5s */
+.animate-text-reveal span { 
+  opacity: 0; 
+  display: inline-block; 
+  animation: textReveal 0.4s forwards; 
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 0 35px rgba(255,255,255,0.8); }
+}
+
+@keyframes glowText {
+  0%, 100% { text-shadow: 0 0 10px gold, 0 0 30px orange; }
+  50% { text-shadow: 0 0 25px yellow, 0 0 60px gold; }
+}
+
+.animate-fadeIn { animation: fadeIn 1s ease-out; }
+.animate-text-reveal span { 
+  opacity: 0; 
+  display: inline-block; 
+  animation: textReveal 0.4s forwards; 
+}
+.animate-glow {
+  animation: glowPulse 3s infinite ease-in-out;
+}
+.animate-glowText {
+  animation: glowText 2s infinite ease-in-out;
+}
+
+
+
